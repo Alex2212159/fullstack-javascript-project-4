@@ -4,6 +4,10 @@
 
 [![work-check](https://github.com/Alex2212159/fullstack-javascript-project-4/actions/workflows/work-check.yml/badge.svg)](https://github.com/Alex2212159/fullstack-javascript-project-4/actions/workflows/work-check.yml)
 
+[![Maintainability](https://qlty.sh/gh/Alex2212159/projects/fullstack-javascript-project-4/maintainability.svg)](https://qlty.sh/gh/Alex2212159/projects/fullstack-javascript-project-4)
+
+[![Code Coverage](https://qlty.sh/gh/Alex2212159/projects/fullstack-javascript-project-4/coverage.svg)](https://qlty.sh/gh/Alex2212159/projects/fullstack-javascript-project-4)
+
 [![asciicast](https://asciinema.org/a/6Cc2VJgEITjoTQ55.svg)](https://asciinema.org/a/6Cc2VJgEITjoTQ55)
 
 [![asciicast](https://asciinema.org/a/l3noKA4EJSzdiySS.svg)](https://asciinema.org/a/l3noKA4EJSzdiySS)

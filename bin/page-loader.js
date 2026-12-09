@@ -16,29 +16,7 @@ program
         console.log(`Page was succesfully downloaded into '${data}'`);
       })
       .catch((error) => {
-        const failedUrl = error.config?.url || arg;
-
-        if (error.code === "EACCES") {
-          console.error(
-            `Ошибка (доступ запрещен): была предпринята попытка доступа к файлу способом, запрещенным его правами доступа: ${error.code}`,
-          );
-        } else if (error.code === "ENOENT") {
-          console.error(
-            `Ошибка (нет такого файла или каталога): по заданному пути не удалось найти ни один объект (файл или каталог): ${error.code}`,
-          );
-        } else if (error.response) {
-          console.error(
-            `Ошибка загрузки страницы по указанному url ${failedUrl}, статус: ${error.response.status}`,
-          );
-        } else if (error.request) {
-          console.error(
-            `Ошибка: запрос был отправлен ${failedUrl}, но ответ от сервера так и не получен`,
-          );
-        } else {
-          console.error(
-            `Ошибка загрузки страницы по указанному url ${failedUrl}: ${error.message}`,
-          );
-        }
+        console.error(error.message);
         process.exit(1);
       });
 

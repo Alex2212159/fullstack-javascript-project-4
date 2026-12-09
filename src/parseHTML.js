@@ -3,7 +3,7 @@ import fsp from "node:fs/promises";
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 require("axios-debug-log");
-const axios = require("axios");
+import axios from "axios";
 import path from "node:path";
 import getName from "./paths.js";
 import debug from "debug";
@@ -76,15 +76,16 @@ const parseHTML = (content, pathToDir, nameDir, baseUrl) => {
   logParse("get resources founded: %s", allLinks.length);
 
   return getResponse(allLinks, pathToDir, nameDir, baseUrl).then(({ responses }) => {
-    responses.forEach(({ addressUrl, pathtoFile }) => {
-      contentsTag.forEach(({ tag, attr }) => {
-        $(`${tag}[${attr}]`).each((_, el) => {
-          const $el = $(el);
-          if ($el.attr(attr) === addressUrl) {
-            logParse("url changed on: %s", pathtoFile);
-            $el.attr(attr, pathtoFile);
-          }
-        });
+    const myMapLinks = new Map(responses.map((res) => [res.addressUrl, res.pathtoFile]));
+    contentsTag.forEach(({ tag, attr }) => {
+      $(`${tag}[${attr}]`).each((_, el) => {
+        const $el = $(el);
+        const url = $el.attr(attr);
+        if (myMapLinks.has(url)) {
+          const tagPath = myMapLinks.get(url);
+          logParse("url changed on: %s", tagPath);
+          $el.attr(attr, tagPath);
+        }
       });
     });
     return $.html();

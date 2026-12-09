@@ -1,17 +1,20 @@
 import path from "node:path";
+import { domainToUnicode } from "node:url";
 
 const getName = (fullUrl, ext = "extension") => {
   const myURL = new URL(fullUrl);
 
-  const pathName = myURL.pathname;
+  const pathName = decodeURIComponent(myURL.pathname);
 
   const value = path.extname(pathName);
 
-  const baseName = value ? pathName.slice(0, -value.length) : myURL.pathname;
+  const hostName = domainToUnicode(myURL.hostname);
 
-  const partsURL = myURL.hostname + baseName;
+  const baseName = value ? pathName.slice(0, -value.length) : pathName;
 
-  const re = /[^0-9a-zA-Z]/g;
+  const partsURL = hostName + baseName;
+
+  const re = /[^0-9a-zA-Z\u0400-\u04FF]/g;
 
   const result = partsURL.replace(re, "-");
 
