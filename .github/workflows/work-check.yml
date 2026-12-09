@@ -3,7 +3,10 @@ on: push
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps: 
+    permissions:
+      contents: read
+      id-token: write
+    steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -13,3 +16,7 @@ jobs:
       - run: make test
       - run: make lint
       - run: make test-coverage
+      - uses: qltysh/qlty-action/coverage@v2
+        with:
+          oidc: true
+          files: coverage/lcov.info
